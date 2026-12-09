@@ -173,6 +173,7 @@ export const portfolio: Company[] = [
     name: "Swiftbanq Credit Solutions",
     sector: "finance",
     description: "Credit solutions for consumers and small businesses.",
+    logo: "/logos/swiftbanq.png",
     featured: true,
   },
   {
@@ -194,7 +195,8 @@ export const portfolio: Company[] = [
     name: "myFundit Technologies",
     sector: "technology",
     description: "Technology company positioned for digital transformation.",
-    featured: false,
+    logo: "/logos/myfundit-technologies.svg",
+    featured: true,
   },
 ];
 

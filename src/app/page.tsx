@@ -6,8 +6,9 @@ import { Compass } from "@/components/Compass";
 import { Reveal } from "@/components/Reveal";
 import { CountUp, ScrollSpin } from "@/components/motion";
 import { ContactBand } from "@/components/ContactBand";
+import { LogoMarquee } from "@/components/LogoMarquee";
 import { CurrencyConverter } from "@/components/converter/CurrencyConverter";
-import { ButtonLink, CompanyMark, Container, SectionHeading } from "@/components/ui";
+import { ButtonLink, Container, SectionHeading } from "@/components/ui";
 import { about, getCompany, portfolio, sectors, services, stats } from "@/lib/content";
 
 export default function Home() {
@@ -190,15 +191,9 @@ export default function Home() {
           <Reveal>
             <SectionHeading align="center" eyebrow="Portfolio" title="Companies we manage" />
           </Reveal>
-          <div className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
-            {featured.map((c, i) => (
-              <Reveal key={c.id} delay={i * 60} className="h-full">
-                <div className="grid h-32 place-items-center rounded-2xl border border-line bg-paper px-6 transition-colors hover:border-sky/50 hover:bg-white">
-                  <CompanyMark company={c} />
-                </div>
-              </Reveal>
-            ))}
-          </div>
+        </Container>
+        <LogoMarquee companies={featured} />
+        <Container>
           <div className="mt-10 text-center">
             <ButtonLink href="/portfolio" variant="ghost">
               View portfolio

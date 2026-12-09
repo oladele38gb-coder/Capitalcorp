@@ -1,26 +1,23 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { Compass } from "./Compass";
 import { company, nav, sectors } from "@/lib/content";
 
 export function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="relative overflow-hidden bg-navy-950 text-white">
-      <Compass
-        className="pointer-events-none absolute -right-24 -top-24 h-[420px] w-[420px] text-white/[0.04]"
-        accent="rgb(255 255 255 / 0.05)"
-        heading={45}
-      />
       <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
         <div>
-          <Link href="/" className="inline-flex items-center gap-3" aria-label="Capital Corp, home">
-            <span className="grid h-11 w-11 place-items-center rounded-lg bg-sky">
-              <Compass className="h-8 w-8 text-white" accent="var(--color-navy)" heading={45} />
-            </span>
-            <span className="font-display text-2xl font-semibold tracking-tight">
-              Capital<span className="text-sky">Corp</span>
-            </span>
+          <Link href="/" className="inline-block" aria-label="Capital Corp, home">
+            {/* Official logo, with the navy parts turned white for the dark footer */}
+            <Image
+              src="/brand/capital-corp-logo-light.png"
+              alt="Capital Corp"
+              width={2039}
+              height={313}
+              className="h-10 w-auto"
+            />
           </Link>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/65">
             A diversified investment holding company, investing across finance, technology, energy and
