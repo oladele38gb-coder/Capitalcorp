@@ -1,26 +1,132 @@
 @import "tailwindcss";
 
+/*
+ * Capital Corp design tokens
+ * Navy + sky come straight from the Capital Corp logo.
+ * Supporting blues, aqua tints and the orange accent follow the
+ * group brand guideline (shared with TES Marine & Energy).
+ */
+@theme {
+  --color-navy-950: #0a1533;
+  --color-navy-900: #0f1f4d;
+  --color-navy-800: #16296a;
+  --color-navy: #1b3584; /* logo "Capital" */
+  --color-federal: #214081;
+  --color-honolulu: #0077b6;
+  --color-sky: #45aee0; /* logo "Corp" + compass tile */
+  --color-cyan: #00b4d8;
+  --color-aqua: #bee6f1;
+  --color-ice: #caf0f8;
+  --color-mist: #eef7fb;
+  --color-paper: #f7fafc;
+  --color-ink: #0b1b3f;
+  --color-slate: #4a5a78;
+  --color-line: #dbe4ee;
+  --color-orange: #f47c20;
+
+  /* Header 1: Eurostile Regular */
+  --font-display: "Eurostile", "Eurostile LT Std", var(--font-saira), system-ui, sans-serif;
+  /* Header 2: Aleo Bold */
+  --font-heading: var(--font-aleo), Georgia, serif;
+  /* Body copy: Century Gothic */
+  --font-body: "Century Gothic", "CenturyGothic", var(--font-questrial), "Avant Garde", system-ui, sans-serif;
+  --font-sans: var(--font-body);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Saira stands in for Eurostile: open it up to Eurostile's wider, squarer stance */
+.font-display,
+h1 {
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+::selection {
+  background: var(--color-sky);
+  color: white;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-honolulu);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+}
+
+@layer components {
+/* Eyebrow label used above section headings */
+.eyebrow {
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-honolulu);
+}
+
+/* Subtle chart-grid backdrop, a nod to navigation charts */
+.chart-grid {
+  background-image:
+    linear-gradient(to right, rgb(27 53 132 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(27 53 132 / 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.chart-grid-dark {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+}
+
+@keyframes needle-idle {
+  0%,
+  100% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
