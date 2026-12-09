@@ -41,13 +41,13 @@ export const about = {
   compass:
     "A precision instrument for finding direction to a destination. First used by Chinese navigators to cross uncharted waters, the compass reflects how we work: we read the landscape carefully to reach our investment objectives.",
   pedigree:
-    "With a cumulative experience of over 100 years and deal execution in excess of $50bn, our team brings an invaluable edge to the benefit of our clients.",
+    "With a cumulative experience of over 100 years and deal execution in excess of ₦50bn, our team brings an invaluable edge to the benefit of our clients.",
 };
 
 // TODO(client): confirm and extend these figures (years operating, AUM, deals advised).
 export const stats = [
   { value: "100+", label: "Years of combined team experience" },
-  { value: "$50bn+", label: "In deals executed by our team" },
+  { value: "₦50bn+", label: "In deals executed by our team" },
   { value: "7", label: "Portfolio companies under management" },
   { value: "4", label: "Core sectors of the Nigerian economy" },
 ];

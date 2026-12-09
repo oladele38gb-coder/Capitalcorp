@@ -23,7 +23,7 @@ export default function ServicesPage() {
             Corporate finance &amp; <span className="text-sky">advisory</span>.
           </>
         }
-        intro="We offer corporate finance and advisory services to clients, backed by a team with over 100 years of combined experience and more than $50bn in deals executed."
+        intro="We offer corporate finance and advisory services to clients, backed by a team with over 100 years of combined experience and more than ₦50bn in deals executed."
       />
 
       <section className="py-24 sm:py-28">

@@ -118,7 +118,7 @@ export function ClipReveal({
 
 /**
  * Counts a stat up from zero when it scrolls into view. Keeps any prefix and
- * suffix, so "$50bn+" counts 0 → 50 and "100+" counts 0 → 100.
+ * suffix, so "₦50bn+" counts 0 → 50 and "100+" counts 0 → 100.
  */
 export function CountUp({ value, className = "" }: { value: string; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
