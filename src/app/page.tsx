@@ -128,6 +128,23 @@ export default function Home() {
         </Container>
       </section>
 
+      {/* Portfolio wall */}
+      <section className="border-t border-line bg-white py-20 sm:py-24">
+        <Container>
+          <Reveal>
+            <SectionHeading align="center" eyebrow="Portfolio" title="Companies we manage" />
+          </Reveal>
+        </Container>
+        <LogoMarquee companies={featured} />
+        <Container>
+          <div className="mt-10 text-center">
+            <ButtonLink href="/portfolio" variant="ghost">
+              View portfolio
+            </ButtonLink>
+          </div>
+        </Container>
+      </section>
+
       {/* Advisory services */}
       <section className="relative overflow-hidden bg-navy-950 py-24 text-white sm:py-32">
         <div className="absolute inset-0 chart-grid-dark" aria-hidden />
@@ -182,23 +199,6 @@ export default function Home() {
           <Reveal delay={100}>
             <CurrencyConverter />
           </Reveal>
-        </Container>
-      </section>
-
-      {/* Portfolio wall */}
-      <section className="bg-white py-24 sm:py-28">
-        <Container>
-          <Reveal>
-            <SectionHeading align="center" eyebrow="Portfolio" title="Companies we manage" />
-          </Reveal>
-        </Container>
-        <LogoMarquee companies={featured} />
-        <Container>
-          <div className="mt-10 text-center">
-            <ButtonLink href="/portfolio" variant="ghost">
-              View portfolio
-            </ButtonLink>
-          </div>
         </Container>
       </section>
 
